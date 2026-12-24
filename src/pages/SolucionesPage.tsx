@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import {
+  ArrowLeft,
   ArrowRight,
   Check,
   CheckCircle2,
@@ -14,10 +15,19 @@ import { SOLUTION_PILLARS } from '../data/magicflowData';
 import type { PillarId } from '../types/magicflow';
 import { PillarIcon } from '../components/ModularCards';
 
-const VALID_PILLARS: PillarId[] = ['operacion', 'ia-whatsapp', 'blindaje-cloud'];
+const VALID_PILLARS: PillarId[] = ['operacion', 'ia-whatsapp', 'desarrollo-web'];
 
 export const SolucionesPage: React.FC = () => {
+  const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
+
+  const handleGoBack = () => {
+    if (window.history.state && typeof window.history.state.idx === 'number' && window.history.state.idx > 0) {
+      navigate(-1);
+    } else {
+      navigate('/');
+    }
+  };
   const initialParam = searchParams.get('pilar') as PillarId | null;
   const [activePillarId, setActivePillarId] = useState<PillarId>(
     initialParam && VALID_PILLARS.includes(initialParam) ? initialParam : 'operacion',
@@ -50,26 +60,40 @@ export const SolucionesPage: React.FC = () => {
   };
 
   const estimatedWeeks =
-    bundleSelection.length === 1
-      ? '2 - 4 semanas'
-      : bundleSelection.length === 2
-        ? '4 - 6 semanas (en paralelo)'
-        : '6 - 8 semanas (hoja de ruta por fases)';
+    bundleSelection.includes('desarrollo-web')
+      ? 'Según alcance (por hitos)'
+      : bundleSelection.length === 1
+        ? '2 - 4 semanas'
+        : bundleSelection.length === 2
+          ? '4 - 6 semanas (en paralelo)'
+          : '6 - 8 semanas (hoja de ruta por fases)';
 
   return (
     <div className="pb-24">
       {/* Page Hero */}
-      <section className="relative pt-14 sm:pt-20 pb-12 px-5 sm:px-8 border-b border-white/[0.06]">
-        <div className="max-w-6xl mx-auto text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-blue-300/90 mb-4">
-            Soluciones Modulares
-          </p>
-          <h1 className="font-display text-4xl sm:text-5xl font-bold text-white tracking-tight max-w-3xl mx-auto leading-[1.12]">
-            Potencia tu ecosistema actual módulo por módulo
-          </h1>
-          <p className="mt-5 text-slate-400 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-            Elige el frente de mayor urgencia en tu operación: integración sobre ERP, automatización con IA & WhatsApp o blindaje Zero Trust en la nube.
-          </p>
+      <section className="relative pt-8 sm:pt-12 pb-12 px-5 sm:px-8 border-b border-white/[0.06]">
+        <div className="max-w-6xl mx-auto">
+          <div className="mb-6 sm:mb-8">
+            <button
+              type="button"
+              onClick={handleGoBack}
+              className="btn-glass-pill px-4 py-2 rounded-full text-sm font-medium inline-flex items-center gap-2 text-slate-200 hover:text-white cursor-pointer"
+            >
+              <ArrowLeft className="w-4 h-4 text-blue-400" />
+              <span>Regresar</span>
+            </button>
+          </div>
+          <div className="text-center">
+            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-blue-300/90 mb-4">
+              Soluciones Modulares
+            </p>
+            <h1 className="font-display text-4xl sm:text-5xl font-bold text-white tracking-tight max-w-3xl mx-auto leading-[1.15]">
+              Descubre qué procesos de tu negocio ya puedes automatizar
+            </h1>
+            <p className="mt-5 text-slate-400 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+              Hay tareas que hoy haces a mano —cotizar, cobranza, inventarios— y probablemente no sabías que pueden correr solas.
+            </p>
+          </div>
         </div>
       </section>
 
@@ -105,7 +129,9 @@ export const SolucionesPage: React.FC = () => {
                   <h2 className="font-display text-base sm:text-lg font-semibold text-white">
                     {pillar.title}
                   </h2>
-                  <p className="mt-1.5 text-xs text-slate-400 line-clamp-2">{pillar.summary}</p>
+                  <p className="mt-1.5 text-xs text-slate-400 leading-relaxed">
+                    {pillar.cardSummary ?? pillar.summary}
+                  </p>
                 </button>
               );
             })}
@@ -142,21 +168,31 @@ export const SolucionesPage: React.FC = () => {
                   <div className="font-display text-sm sm:text-base font-bold text-white">
                     {activePillar.timeline}
                   </div>
-                  <div className="text-[11px] text-slate-400 mt-0.5">Implementación</div>
+                  <div className="text-[11px] text-slate-400 mt-0.5">
+                    {activePillar.timelineLabel ?? 'Implementación'}
+                  </div>
                 </div>
                 <div className="rounded-xl bg-white/[0.03] border border-white/10 p-4">
-                  <ShieldCheck className="w-4 h-4 text-emerald-400 mb-2" />
+                  {activePillar.downtimeIcon === 'layers' ? (
+                    <Layers className="w-4 h-4 text-emerald-400 mb-2" />
+                  ) : (
+                    <ShieldCheck className="w-4 h-4 text-emerald-400 mb-2" />
+                  )}
                   <div className="font-display text-sm sm:text-base font-bold text-white">
                     {activePillar.downtime}
                   </div>
-                  <div className="text-[11px] text-slate-400 mt-0.5">Continuidad</div>
+                  <div className="text-[11px] text-slate-400 mt-0.5">
+                    {activePillar.downtimeLabel ?? 'Continuidad'}
+                  </div>
                 </div>
                 <div className="rounded-xl bg-white/[0.03] border border-white/10 p-4">
                   <TrendingUp className="w-4 h-4 text-blue-300 mb-2" />
                   <div className="font-display text-sm sm:text-base font-bold text-white">
                     {activePillar.roiEstimate}
                   </div>
-                  <div className="text-[11px] text-slate-400 mt-0.5">Impacto medio</div>
+                  <div className="text-[11px] text-slate-400 mt-0.5">
+                    {activePillar.roiLabel ?? 'Impacto medio'}
+                  </div>
                 </div>
               </div>
             </div>
@@ -204,7 +240,7 @@ export const SolucionesPage: React.FC = () => {
               <div className="lg:col-span-5 flex flex-col justify-between gap-6">
                 <div>
                   <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400 mb-3">
-                    Ecosistema compatible
+                    Herramientas y tecnologías
                   </h3>
                   <div className="flex flex-wrap gap-2">
                     {activePillar.integrations.map((tech) => (
@@ -217,14 +253,22 @@ export const SolucionesPage: React.FC = () => {
                     ))}
                   </div>
                 </div>
-                <div>
+                <div className="flex flex-wrap items-center gap-3">
                   <Link
                     to={`/diagnostico?pilares=${activePillar.id}`}
                     className="btn-glow-cyan px-6 py-3 rounded-full text-sm inline-flex items-center gap-2"
                   >
-                    <span>Cotizar diagnóstico de este módulo</span>
+                    <span>Evaluar este módulo</span>
                     <ArrowRight className="w-4 h-4" />
                   </Link>
+                  <button
+                    type="button"
+                    onClick={handleGoBack}
+                    className="btn-glass-pill px-5 py-3 rounded-full text-sm font-medium inline-flex items-center gap-2 cursor-pointer"
+                  >
+                    <ArrowLeft className="w-4 h-4 text-blue-400" />
+                    <span>Regresar</span>
+                  </button>
                 </div>
               </div>
             </div>

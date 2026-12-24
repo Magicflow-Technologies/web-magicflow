@@ -133,7 +133,7 @@ export const AiCircuitIcon: React.FC<{ className?: string }> = ({ className = 'w
       fontFamily="Plus Jakarta Sans, sans-serif"
       letterSpacing="0.04em"
     >
-      AI
+      IA
     </text>
   </svg>
 );
@@ -186,5 +186,101 @@ export const ShieldLockIcon: React.FC<{ className?: string }> = ({ className = '
     />
     <circle cx="40" cy="43.5" r="1.9" fill="#ffffff" />
     <path d="M40 45.2V48" stroke="#ffffff" strokeWidth="1.6" strokeLinecap="round" />
+  </svg>
+);
+
+/** Card 04 Icon: Brushed Silver & Royal Cobalt Browser Window with </> Code Symbol */
+export const WebSystemsIcon: React.FC<{ className?: string }> = ({ className = 'w-16 h-16' }) => (
+  <svg
+    viewBox="0 0 80 80"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className={`drop-shadow-[0_0_14px_rgba(37,99,235,0.45)] ${className}`}
+    aria-hidden="true"
+  >
+    <defs>
+      <linearGradient id="browser-grad" x1="12" y1="14" x2="68" y2="66" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stopColor="#e2e8f0" />
+        <stop offset="52%" stopColor="#60a5fa" />
+        <stop offset="100%" stopColor="#2563eb" />
+      </linearGradient>
+      <linearGradient id="code-slash-grad" x1="24" y1="36" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stopColor="#f8fafc" />
+        <stop offset="50%" stopColor="#93c5fd" />
+        <stop offset="100%" stopColor="#3b82f6" />
+      </linearGradient>
+    </defs>
+
+    {/* Outer Browser Window */}
+    <rect
+      x="12"
+      y="16"
+      width="56"
+      height="48"
+      rx="7"
+      fill="rgba(37,99,235,0.08)"
+      stroke="url(#browser-grad)"
+      strokeWidth="2"
+    />
+
+    {/* Subtle Inner Frame */}
+    <rect
+      x="16.5"
+      y="20.5"
+      width="47"
+      height="39"
+      rx="4"
+      stroke="#cbd5e1"
+      strokeOpacity="0.22"
+      strokeWidth="1"
+    />
+
+    {/* Top Browser Bar Divider */}
+    <line
+      x1="12.5"
+      y1="28.5"
+      x2="67.5"
+      y2="28.5"
+      stroke="url(#browser-grad)"
+      strokeWidth="1.5"
+      strokeOpacity="0.75"
+    />
+
+    {/* Window Control Dots */}
+    <circle cx="20" cy="22.5" r="1.7" fill="#e2e8f0" />
+    <circle cx="26" cy="22.5" r="1.7" fill="#60a5fa" />
+    <circle cx="32" cy="22.5" r="1.7" fill="#2563eb" />
+
+    {/* Subtle URL Bar Accent */}
+    <rect
+      x="40"
+      y="21"
+      width="21"
+      height="3"
+      rx="1.5"
+      fill="rgba(96,165,250,0.22)"
+    />
+
+    {/* </> Code Symbol */}
+    <path
+      d="M31.5 40.5L24.5 46.5L31.5 52.5"
+      stroke="url(#code-slash-grad)"
+      strokeWidth="2.4"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    <path
+      d="M43 38.5L37 54.5"
+      stroke="#ffffff"
+      strokeWidth="2.3"
+      strokeLinecap="round"
+    />
+    <path
+      d="M48.5 40.5L55.5 46.5L48.5 52.5"
+      stroke="url(#code-slash-grad)"
+      strokeWidth="2.4"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
   </svg>
 );

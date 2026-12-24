@@ -39,7 +39,7 @@ export const InteractiveHeroHand: React.FC<InteractiveHeroHandProps> = ({ pointe
 
       {/* Crisp solid UHD cutout hand anchored cleanly to the right edge */}
       <div
-        className="relative w-[370px] sm:w-[490px] lg:w-[650px] xl:w-[740px] 2xl:w-[800px] -mr-2 sm:-mr-3 lg:-mr-4 transition-transform duration-500 ease-out will-change-transform"
+        className="relative w-[370px] sm:w-[480px] lg:w-[560px] xl:w-[660px] 2xl:w-[780px] -mr-2 sm:-mr-3 lg:-mr-4 transition-transform duration-500 ease-out will-change-transform"
         style={{
           transformOrigin: '94% 92%',
           transform: `translate3d(${tx}px, ${ty}px, 0) rotate(${rotZ}deg)`,

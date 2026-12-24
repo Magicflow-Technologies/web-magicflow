@@ -1,4 +1,4 @@
-export type PillarId = 'operacion' | 'ia-whatsapp' | 'blindaje-cloud';
+export type PillarId = 'operacion' | 'ia-whatsapp' | 'desarrollo-web';
 
 export interface SolutionDeliverable {
   title: string;
@@ -11,11 +11,16 @@ export interface SolutionPillar {
   number: '01' | '02' | '03';
   shortTitle: string;
   title: string;
+  cardSummary?: string;
   summary: string;
   accent: 'cyan' | 'violet' | 'emerald';
   timeline: string;
+  timelineLabel?: string;
   downtime: string;
+  downtimeLabel?: string;
+  downtimeIcon?: 'layers' | 'shield';
   roiEstimate: string;
+  roiLabel?: string;
   capabilities: SolutionDeliverable[];
   integrations: string[];
   outcomes: string[];

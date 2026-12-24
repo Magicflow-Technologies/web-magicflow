@@ -14,7 +14,7 @@ export const Footer: React.FC = () => {
               <MagicFlowLogo showTagline />
             </Link>
             <p className="text-slate-400 text-sm leading-relaxed max-w-md">
-              Potenciamos, blindamos y automatizamos tu software actual sin empezar de cero.
+              Conectamos sistemas, automatizamos procesos y sumamos IA sin reemplazar el software que ya tienes.
               Arquitectura modular, asistentes IA 24/7 y seguridad Zero Trust para empresas que no pueden detener su operación.
             </p>
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-500/10 border border-blue-400/25 text-xs text-blue-200">
@@ -63,17 +63,17 @@ export const Footer: React.FC = () => {
             <ul className="space-y-2.5 text-sm">
               <li>
                 <Link to="/soluciones?pilar=operacion" className="text-slate-300 hover:text-blue-300 transition-colors">
-                  Operación & ERP
+                  Consultoría e Integraciones
                 </Link>
               </li>
               <li>
                 <Link to="/soluciones?pilar=ia-whatsapp" className="text-slate-300 hover:text-blue-300 transition-colors">
-                  IA & WhatsApp
+                  IA y Automatización
                 </Link>
               </li>
               <li>
-                <Link to="/soluciones?pilar=blindaje-cloud" className="text-slate-300 hover:text-blue-300 transition-colors">
-                  Blindaje M365
+                <Link to="/soluciones?pilar=desarrollo-web" className="text-slate-300 hover:text-blue-300 transition-colors">
+                  Desarrollo Web y Sistemas
                 </Link>
               </li>
               <li>

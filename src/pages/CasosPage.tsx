@@ -17,9 +17,9 @@ type FilterValue = 'all' | PillarId;
 
 const FILTER_OPTIONS: { value: FilterValue; label: string }[] = [
   { value: 'all', label: 'Todos los casos' },
-  { value: 'operacion', label: '01 · Operación & ERP' },
-  { value: 'ia-whatsapp', label: '02 · IA & WhatsApp' },
-  { value: 'blindaje-cloud', label: '03 · Blindaje & Cloud' },
+  { value: 'operacion', label: '01 · Consultoría e Integraciones' },
+  { value: 'ia-whatsapp', label: '02 · IA y Automatización' },
+  { value: 'desarrollo-web', label: '03 · Desarrollo Web y Sistemas' },
 ];
 
 export const CasosPage: React.FC = () => {

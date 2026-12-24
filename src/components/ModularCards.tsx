@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { SOLUTION_PILLARS } from '../data/magicflowData';
 import type { PillarId } from '../types/magicflow';
-import { AiCircuitIcon, OperationCubeIcon, ShieldLockIcon } from './BrandIcons';
+import { AiCircuitIcon, OperationCubeIcon, WebSystemsIcon } from './BrandIcons';
 
 export const PillarIcon: React.FC<{ id: PillarId; className?: string }> = ({ id, className }) => {
   switch (id) {
@@ -11,8 +11,8 @@ export const PillarIcon: React.FC<{ id: PillarId; className?: string }> = ({ id,
       return <OperationCubeIcon className={className} />;
     case 'ia-whatsapp':
       return <AiCircuitIcon className={className} />;
-    case 'blindaje-cloud':
-      return <ShieldLockIcon className={className} />;
+    case 'desarrollo-web':
+      return <WebSystemsIcon className={className} />;
   }
 };
 
@@ -65,16 +65,16 @@ export const ModularCardsSection: React.FC = () => {
                     {pillar.title}
                   </h3>
                   <p className="text-sm text-slate-400 leading-relaxed">
-                    {pillar.summary}
+                    {pillar.cardSummary ?? pillar.summary}
                   </p>
                 </div>
 
-                <div className="mt-7 pt-4 border-t border-white/[0.06] flex items-center justify-between">
-                  <span className="inline-flex items-center gap-2 text-sm font-medium text-slate-300 group-hover:text-blue-300 transition-colors">
+                <div className="mt-7 pt-4 border-t border-white/[0.06] flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-2 text-sm font-medium text-slate-300 group-hover:text-blue-300 transition-colors whitespace-nowrap">
                     <span>Explorar alcance</span>
                     <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
                   </span>
-                  <span className="font-mono text-[11px] text-slate-500 group-hover:text-slate-400">
+                  <span className="font-mono text-[11px] text-slate-500 group-hover:text-slate-400 whitespace-nowrap">
                     {pillar.timeline}
                   </span>
                 </div>

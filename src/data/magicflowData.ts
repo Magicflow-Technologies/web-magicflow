@@ -15,7 +15,7 @@ export const COMPANY_INFO = {
   email: 'mquicano@magicflowtechnologies.com',
   websiteDisplay: 'www.magicflowtechnologies.com',
   websiteUrl: 'https://www.magicflowtechnologies.com',
-  motto: 'El futuro no es mañana: es hoy.',
+  motto: 'El futuro no es mañana, es hoy.',
   footerTagline: 'Magicflow Technologies • Software | Cloud | IA',
 } as const;
 
@@ -38,41 +38,53 @@ export const SOLUTION_PILLARS: SolutionPillar[] = [
   {
     id: 'operacion',
     number: '01',
-    shortTitle: 'Potenciamos tu operación',
-    title: 'Potenciamos tu operación',
+    shortTitle: 'Consultoría e Integraciones',
+    title: 'Consultoría e Integraciones',
+    cardSummary:
+      'Revisamos tus procesos y conectamos tu Excel, sistema actual o nube sin empezar de cero.',
     summary:
-      'Conectamos módulos y flujos sobre tu sistema actual o ERP sin borrar lo que ya marcha bien.',
+      'Revisamos tus procesos y conectamos tus herramientas actuales sin rehacer lo que ya te funciona.',
     accent: 'cyan',
-    timeline: '2 a 5 semanas',
-    downtime: '0 horas de paro',
-    roiEstimate: '-65% tareas manuales',
+    timeline: '2 a 6 semanas',
+    timelineLabel: 'Según alcance',
+    downtime: 'Por etapas',
+    downtimeLabel: 'Sin frenar ventas',
+    downtimeIcon: 'layers',
+    roiEstimate: 'Avance semanal',
+    roiLabel: 'Entregas visibles',
     capabilities: [
       {
-        title: 'Capa Middleware & APIs para ERP Legacy',
+        title: 'Diagnóstico y orden de procesos',
         description:
-          'Exponemos datos de tu ERP, SQL Server o software a medida mediante APIs modernas en TypeScript sin alterar el núcleo productivo.',
-        tag: 'Zero-Rewrite',
+          'Revisamos cómo trabaja tu equipo hoy (Excel, chats y sistemas) para priorizar qué conviene mejorar o integrar primero.',
+        tag: 'Punto de partida',
       },
       {
-        title: 'Módulos de Trazabilidad y Control Financiero',
+        title: 'Conexión con tu sistema actual',
         description:
-          'Portales y flujos de control patrimonial, inventarios y conciliación conectados en vivo a tu sistema existente.',
-        tag: 'Tiempo Real',
+          'Conectamos tu ERP, software propio o base de datos (SQL Server / PostgreSQL) mediante APIs, sin alterar lo que ya opera.',
+        tag: 'Sin rehacer',
       },
       {
-        title: 'Automatización Comercial e Inventarios',
+        title: 'Nube, Microsoft 365 y permisos',
         description:
-          'Eliminamos hojas de cálculo intermedias con pipelines event-driven que validan pedidos, stock y despachos automáticamente.',
-        tag: 'Data Sync',
+          'Configuramos Microsoft 365, SharePoint y Entra ID para ordenar accesos y conectar tus carpetas o flujos con apps externas.',
+        tag: 'Cloud y APIs',
       },
       {
-        title: 'Tableros Ejecutivos y Ficha Viva',
+        title: 'Tableros y control operativo',
         description:
-          'Visibilidad consolidada de KPIs comerciales, financieros y operativos con alertas proactivas ante cuellos de botella.',
-        tag: 'BI Live',
+          'Centralizamos datos de ventas, pedidos, inventario y cobranzas en vistas claras con alertas cuando algo requiere atención.',
+        tag: 'Indicadores',
       },
     ],
-    integrations: ['ERP / Software Actual', 'SQL Server / PostgreSQL', 'APIs REST & Webhooks', 'Portales Web', 'Control en Nube'],
+    integrations: [
+      'ERP / Sistema actual',
+      'SQL Server / PostgreSQL',
+      'Microsoft 365 / Entra ID',
+      'SharePoint y APIs REST',
+      'Excel / Google Sheets',
+    ],
     outcomes: [
       'Conservas tu inversión tecnológica actual sin migraciones traumáticas.',
       'Despliegue modular por fases con entregas verificables cada semana.',
@@ -82,10 +94,10 @@ export const SOLUTION_PILLARS: SolutionPillar[] = [
   {
     id: 'ia-whatsapp',
     number: '02',
-    shortTitle: 'Automatización IA & WhatsApp',
-    title: 'Automatización IA & WhatsApp',
+    shortTitle: 'IA y Automatización',
+    title: 'IA y Automatización',
     summary:
-      'Asistentes 24/7, portales web y cobros automáticos para eliminar tareas manuales.',
+      'Asistentes por WhatsApp, lectura de boletas y alertas para ahorrar tiempo en tu negocio.',
     accent: 'violet',
     timeline: '1 a 3 semanas',
     downtime: '0 horas de paro',
@@ -124,47 +136,50 @@ export const SOLUTION_PILLARS: SolutionPillar[] = [
     ],
   },
   {
-    id: 'blindaje-cloud',
+    id: 'desarrollo-web',
     number: '03',
-    shortTitle: 'Blindaje y Cloud Seguro',
-    title: 'Blindaje y Cloud Seguro',
+    shortTitle: 'Desarrollo Web y Sistemas',
+    title: 'Desarrollo Web y Sistemas',
+    cardSummary:
+      'Creamos sistemas a medida, plataformas internas y webs dinámicas para tu empresa.',
     summary:
-      'Arquitectura Zero Trust en Microsoft 365, Entra ID e infraestructura VPS continua.',
-    accent: 'emerald',
-    timeline: '1 a 4 semanas',
-    downtime: 'Alta disponibilidad',
-    roiEstimate: '99.95% SLA continuo',
+      'Creamos sistemas a medida, paneles internos y páginas web dinámicas para tu empresa.',
+    accent: 'cyan',
+    timeline: 'Según alcance',
+    downtime: 'Entrega modular',
+    downtimeIcon: 'layers',
+    roiEstimate: '100% a tu medida',
     capabilities: [
       {
-        title: 'Zero Trust en Microsoft 365 & Entra ID',
+        title: 'Sistemas Empresariales a Medida',
         description:
-          'Acceso condicional, permisos mínimos con Sites.Selected, aislamiento vía Microsoft Graph API y MFA resistente a phishing.',
-        tag: 'Sites.Selected',
+          'Diseñamos y construimos software interno adaptado exactamente a tus flujos operativos, roles y reglas de negocio.',
+        tag: 'Full-Stack',
       },
       {
-        title: 'Infraestructura VPS Hardened & Control en Nube',
+        title: 'Plataformas Internas & Portales Web',
         description:
-          'Despliegues reproducibles en Docker, túneles privados cifrados, firewalls de aplicación y certificados automáticos.',
-        tag: 'DevSecOps',
+          'Intranets, portales de clientes, paneles administrativos y módulos de autogestión rápidos, seguros y escalables.',
+        tag: 'Portales B2B',
       },
       {
-        title: 'Backups Inmutables & Recuperación Ante Desastres',
+        title: 'Webs Dinámicas de Alto Rendimiento',
         description:
-          'Respaldos cifrados multi-región con pruebas periódicas de restauración para garantizar continuidad ante ransomware o fallos.',
-        tag: 'RPO < 15m',
+          'Sitios corporativos modernos, catálogos interactivos y landing pages optimizadas para velocidad, conversión y SEO.',
+        tag: 'Web Dinámica',
       },
       {
-        title: 'Observabilidad, Auditoría & Soporte Continuo',
+        title: 'Arquitectura Escalable & Conectividad API',
         description:
-          'Monitoreo constante de salud de servidores, logs de Graph API, latencia y respuesta temprana ante anomalías.',
-        tag: '24/7 Watch',
+          'Bases de datos modernas, autenticación segura y APIs listas para integrarse con tu ERP, WhatsApp o pasarelas de pago.',
+        tag: 'API-First',
       },
     ],
-    integrations: ['Microsoft 365', 'Microsoft Entra ID', 'Graph API (Sites.Selected)', 'Linux VPS + Docker', 'Cloudflare Zero Trust'],
+    integrations: ['React / TypeScript', 'Node.js / APIs REST', 'PostgreSQL / SQL Server', 'Pasarelas de Pago', 'Despliegue Cloud / VPS'],
     outcomes: [
-      'Aislamiento real de información institucional con permisos granulares.',
-      'Protección ejecutiva contra robo de credenciales y accesos no autorizados.',
-      'Continuidad operativa respaldada por métricas reales y soporte continuo.',
+      'Software propio diseñado alrededor de tu operación sin adaptarte a plantillas rígidas.',
+      'Entregas iterativas por hitos verificables desde las primeras semanas.',
+      'Base sólida y escalable preparada para sumar nuevos módulos o capacidades IA.',
     ],
   },
 ];
@@ -231,7 +246,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     clientLabel: 'PRODUCTO EN PRODUCCIÓN',
     title: 'Ecosistema BioVolt: Asistente IA 24/7, Ficha Viva y cobros automáticos',
     pillar: 'ia-whatsapp',
-    pillarLabel: '02 · Automatización IA & WhatsApp',
+    pillarLabel: '02 · IA y Automatización',
     summary:
       'Producto en producción con asistente IA 24/7 por WhatsApp, filtro de seguridad con Ficha Viva y pagos automáticos integrados con Yape y Mercado Pago.',
     challenge:
@@ -256,8 +271,8 @@ export const CASE_STUDIES: CaseStudy[] = [
     vertical: 'SEGURIDAD M365 & ENTRA ID',
     clientLabel: 'Cliente Institucional',
     title: 'Arquitectura Zero Trust (Sites.Selected) y aislamiento vía Graph API',
-    pillar: 'blindaje-cloud',
-    pillarLabel: '03 · Blindaje y Cloud Seguro',
+    pillar: 'operacion',
+    pillarLabel: '01 · Consultoría e Integraciones',
     summary:
       'Arquitectura Zero Trust (Sites.Selected) y aislamiento vía Graph API para cliente institucional, eliminando privilegios excesivos sobre Microsoft 365.',
     challenge:
@@ -283,7 +298,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     clientLabel: 'Operación Financiera & Patrimonial',
     title: 'Módulos de trazabilidad y control financiero integrados sobre su sistema existente',
     pillar: 'operacion',
-    pillarLabel: '01 · Potenciamos tu operación',
+    pillarLabel: '01 · Consultoría e Integraciones',
     summary:
       'Módulos de trazabilidad y control financiero integrados directamente sobre su sistema existente sin migraciones disruptivas.',
     challenge:
@@ -309,7 +324,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     clientLabel: 'Comercialización & Inventario Textil',
     title: 'Automatización de flujo comercial e inventarios sin frenar la operación diaria',
     pillar: 'operacion',
-    pillarLabel: '01 · Potenciamos tu operación',
+    pillarLabel: '01 · Consultoría e Integraciones',
     summary:
       'Automatización de flujo comercial e inventarios sin frenar la operación diaria, conectando ventas, stock y seguimiento de pedidos.',
     challenge:

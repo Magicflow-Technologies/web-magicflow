@@ -171,7 +171,10 @@ export const RealCasesImpactSection: React.FC<RealCasesImpactSectionProps> = ({
         {showBottomCta && (
           <div className="mt-8 trust-pill-bar rounded-xl px-5 sm:px-7 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
             <p className="font-display text-base sm:text-lg font-medium text-slate-100">
-              El futuro no es mañana: es hoy.
+              El futuro no es mañana,{' '}
+              <span className="font-bold bg-gradient-to-r from-cyan-300 via-sky-400 to-blue-500 bg-clip-text text-transparent">
+                es hoy.
+              </span>
             </p>
             <Link
               to="/diagnostico"

@@ -30,7 +30,7 @@ const URGENCY_OPTIONS = [
   'Planificación trimestral',
 ] as const;
 
-const VALID_PILLARS: PillarId[] = ['operacion', 'ia-whatsapp', 'blindaje-cloud'];
+const VALID_PILLARS: PillarId[] = ['operacion', 'ia-whatsapp', 'desarrollo-web'];
 
 export const DiagnosticoPage: React.FC = () => {
   const [searchParams] = useSearchParams();
